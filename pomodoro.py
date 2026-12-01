@@ -1,6 +1,7 @@
 """A terminal Pomodoro timer."""
 
 import argparse
+import math
 import sys
 import time
 from dataclasses import dataclass
@@ -22,7 +23,7 @@ def build_schedule(sessions=4, work=25, short_break=5, long_break=15, long_every
     """Return the list of phases: work sessions separated by breaks (no trailing break)."""
     if sessions < 1:
         raise ValueError("sessions must be at least 1")
-    if min(work, short_break, long_break) <= 0 or long_every < 1:
+    if not all(0 < minutes * 60 < math.inf for minutes in (work, short_break, long_break)) or long_every < 1:
         raise ValueError("durations must be positive and long_every at least 1")
     schedule = []
     for number in range(1, sessions + 1):

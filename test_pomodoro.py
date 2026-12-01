@@ -24,6 +24,11 @@ class ScheduleTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_schedule(work=0)
 
+    def test_non_finite_durations_rejected(self):
+        for value in (float("nan"), float("inf"), 1e308):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                build_schedule(work=value)
+
 
 class FormatTimeTest(unittest.TestCase):
 
